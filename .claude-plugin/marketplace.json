@@ -1,0 +1,13 @@
+{
+  "name": "claude-codex-collab",
+  "description": "Claude Code and Codex peer review setup",
+  "owner": {
+    "name": "Khalid A. Fazal"
+  },
+  "plugins": [
+    {
+      "name": "codex-collab",
+      "source": "./plugin"
+    }
+  ]
+}

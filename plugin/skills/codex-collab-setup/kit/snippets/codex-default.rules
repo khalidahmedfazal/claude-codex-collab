@@ -1,0 +1,1 @@
+prefix_rule(pattern = [["claude", "claude.cmd"]], decision = "prompt", justification = "claude-peer: user approves every Claude call.")

@@ -1,0 +1,10 @@
+{
+  "name": "codex-collab",
+  "version": "1.0.0",
+  "description": "Set up Claude Code and Codex as read-only peer reviewers: Codex plugin, claude-peer Codex skill, approval rule and shared peer rules",
+  "author": {
+    "name": "Khalid A. Fazal"
+  },
+  "homepage": "https://github.com/khalidahmedfazal/claude-codex-collab",
+  "license": "MIT"
+}
