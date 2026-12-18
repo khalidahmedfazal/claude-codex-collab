@@ -10,7 +10,7 @@ Then ask Claude: "set up Codex collaboration". The `codex-collab-setup` skill wa
 
 Update later: `/plugin marketplace update claude-codex-collab`.
 
-The kit files live in `plugin/skills/codex-collab-setup/kit/`. Manual steps below use paths relative to that folder.
+Manual setup: clone this repo and follow the steps below from its root. The kit files live in `plugin/skills/codex-collab-setup/kit/`.
 
 Two directions:
 | Direction | How |
@@ -31,17 +31,17 @@ In Claude Code:
 Keep the stop-review gate off.
 
 ## 2. Codex → Claude (skill)
-Copy `codex-skills/claude-peer` to `~/.agents/skills/claude-peer`.
-- Windows: `Copy-Item -Recurse codex-skills\claude-peer "$HOME\.agents\skills\"`
-- macOS/Linux: `cp -r codex-skills/claude-peer ~/.agents/skills/`
+Copy `plugin/skills/codex-collab-setup/kit/claude-peer` to `~/.agents/skills/claude-peer`.
+- Windows: `New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null; Copy-Item -Recurse plugin\skills\codex-collab-setup\kit\claude-peer "$HOME\.agents\skills\"`
+- macOS/Linux: `mkdir -p ~/.agents/skills && cp -r plugin/skills/codex-collab-setup/kit/claude-peer ~/.agents/skills/`
 - Keep SKILL.md UTF-8 **without BOM** (Codex skips BOM'd skills).
 
 ## 3. Codex approval rule
-Append `snippets/codex-default.rules` to `~/.codex/rules/default.rules`. Every Claude call then needs your approval.
+Append `plugin/skills/codex-collab-setup/kit/snippets/codex-default.rules` to `~/.codex/rules/default.rules`. Every Claude call then needs your approval.
 
 ## 4. Rules for both agents
-- Paste `snippets/AGENTS.md-peer-section.md` into `~/.codex/AGENTS.md` (Codex) and your `~/.claude/CLAUDE.md` (Claude).
-- Paste `snippets/CLAUDE.md-codex-section.md` into `~/.claude/CLAUDE.md` (when Claude offers Codex).
+- Paste `plugin/skills/codex-collab-setup/kit/snippets/AGENTS.md-peer-section.md` into `~/.codex/AGENTS.md` (Codex) and your `~/.claude/CLAUDE.md` (Claude).
+- Paste `plugin/skills/codex-collab-setup/kit/snippets/CLAUDE.md-codex-section.md` into `~/.claude/CLAUDE.md` (when Claude offers Codex).
 - Tip: one shared file — make `~/.codex/AGENTS.md` a symlink to `~/.claude/AGENTS.md` and add `@AGENTS.md` to `~/.claude/CLAUDE.md`.
 
 ## Use

@@ -34,7 +34,7 @@ Slash commands: the user types them.
 
 ## 2. claude-peer skill for Codex
 Copy `kit/claude-peer` to `~/.agents/skills/claude-peer`.
-- Windows: `Copy-Item -Recurse -Force "<kit>\claude-peer" "$HOME\.agents\skills\"`
+- Windows: `New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null; Copy-Item -Recurse -Force "<kit>\claude-peer" "$HOME\.agents\skills\"`
 - macOS/Linux: `mkdir -p ~/.agents/skills && cp -R "<kit>/claude-peer" ~/.agents/skills/`
 - Done when the installed `SKILL.md` matches the kit and does not start with bytes `EF BB BF`.
 
